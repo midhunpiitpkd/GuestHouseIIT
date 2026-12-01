@@ -2018,8 +2018,8 @@ export class PostgresStore implements DataStore {
     const sets = cols.filter((c) => c !== "user_id").map((col, idx) => `${col} = $${idx + 2}`);
     await this.pool.query(
       `INSERT INTO user_mfa (${cols.join(", ")}) VALUES (${ph})
-       ON CONFLICT (user_id) DO UPDATE SET ${sets.join(", ")}, updated_at = $${vals.length + 1}`,
-      [...vals, new Date().toISOString()]
+       ON CONFLICT (user_id) DO UPDATE SET ${sets.join(", ")}`,
+      vals
     );
   }
 
