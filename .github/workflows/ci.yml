@@ -39,6 +39,8 @@ jobs:
       # it pins and fetches the platform pieces it has to. Go back to `npm ci`
       # the day the lockfile is generated on Linux.
       - run: npm install --no-audit --no-fund
+      - name: Security audit
+        run: npm audit --audit-level=high
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
