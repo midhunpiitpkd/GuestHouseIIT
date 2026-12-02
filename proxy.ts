@@ -55,13 +55,6 @@ function contentSecurityPolicy(nonce: string, isProduction: boolean): string {
   ].join("; ");
 }
 
-const AUDIT_USER = process.env.AUDIT_AUTH_USER;
-const AUDIT_PASS = process.env.AUDIT_AUTH_PASS;
-
-function isBasicAuthEnabled() {
-  return !!(AUDIT_USER && AUDIT_PASS);
-}
-
 function unauthorized(): NextResponse {
   return new NextResponse("Authentication required", {
     status: 401,
@@ -70,12 +63,17 @@ function unauthorized(): NextResponse {
 }
 
 export function proxy(request: NextRequest): NextResponse {
-  if (isBasicAuthEnabled()) {
+  const auditUser = process.env.AUDIT_AUTH_USER;
+  const auditPass = process.env.AUDIT_AUTH_PASS;
+
+  if (auditUser && auditPass) {
     const authHeader = request.headers.get("authorization");
     if (!authHeader?.startsWith("Basic ")) return unauthorized();
     const decoded = atob(authHeader.slice(6));
-    const [user, pass] = decoded.split(":");
-    if (user !== AUDIT_USER || pass !== AUDIT_PASS) return unauthorized();
+    const idx = decoded.indexOf(":");
+    const user = decoded.slice(0, idx);
+    const pass = decoded.slice(idx + 1);
+    if (idx < 0 || user !== auditUser || pass !== auditPass) return unauthorized();
   }
 
   const isProduction = process.env.NODE_ENV === "production";

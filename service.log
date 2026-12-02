@@ -215,3 +215,18 @@
 - Network:       http://127.0.0.1:3000
 ✓ Ready in 270ms
 ✓ Running next.config.ts took 356ms
+▲ Next.js 16.4.6
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 203ms
+✓ Running next.config.ts took 196ms
+▲ Next.js 16.4.6
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 210ms
+✓ Running next.config.ts took 197ms
+▲ Next.js 16.4.6
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 202ms
+✓ Running next.config.ts took 182ms
