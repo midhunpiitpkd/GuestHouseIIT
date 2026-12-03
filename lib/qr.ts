@@ -75,7 +75,7 @@ function rsEncode(data: Uint8Array, ecCount: number): Uint8Array {
     const lead = b ^ result[0];
     result.copyWithin(0, 1);
     result[ecCount - 1] = 0;
-    for (let j = 0; j < ecCount; j++) result[j] ^= gfMul(gen[j], lead);
+    for (let j = 0; j < ecCount; j++) result[j] ^= gfMul(gen[ecCount - 1 - j], lead);
   }
   return result;
 }
@@ -252,7 +252,7 @@ function placeData(modules: Grid, reserved: Grid, codewords: Uint8Array, n: numb
     for (let row = 0; row < n; row++) {
       for (let c = 0; c < 2; c++) {
         const actualCol = col - c;
-        const isUpward = ((n - 1 - col) >> 1) & 1;
+        const isUpward = !((n - 1 - col) >> 1 & 1);
         const actualRow = isUpward ? n - 1 - row : row;
         const idx = actualRow * n + actualCol;
         if (reserved[idx]) continue;
@@ -368,10 +368,10 @@ const FORMAT_MASK = 0b101010000010010;
 
 function formatInfoBits(maskIdx: number): number {
   // EC level L = 01, mask pattern 3 bits
-  let data = (0b01 << 3) | maskIdx;
+  const data = (0b01 << 3) | maskIdx;
   let bits = data << 10;
   // BCH(15,5) with generator 0b10100110111
-  let gen = 0b10100110111;
+  const gen = 0b10100110111;
   for (let i = 14; i >= 10; i--) {
     if (bits & (1 << i)) bits ^= gen << (i - 10);
   }
@@ -393,10 +393,10 @@ function writeFormatInfo(modules: Grid, n: number, maskIdx: number): void {
 
   // Around top-right and bottom-left finders
   const positions2: [number, number][] = [
-    [8, n - 1], [8, n - 2], [8, n - 3], [8, n - 4], [8, n - 5], [8, n - 6], [8, n - 7],
+    [8, n - 1], [8, n - 2], [8, n - 3], [8, n - 4], [8, n - 5], [8, n - 6], [8, n - 7], [8, n - 8],
     [n - 7, 8], [n - 6, 8], [n - 5, 8], [n - 4, 8], [n - 3, 8], [n - 2, 8], [n - 1, 8],
   ];
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 15; i++) {
     const [r, c] = positions2[i];
     modules[r * n + c] = ((bits >> i) & 1) as 0 | 1;
   }
