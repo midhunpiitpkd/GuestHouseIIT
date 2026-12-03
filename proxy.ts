@@ -69,7 +69,12 @@ export function proxy(request: NextRequest): NextResponse {
   if (auditUser && auditPass) {
     const authHeader = request.headers.get("authorization");
     if (!authHeader?.startsWith("Basic ")) return unauthorized();
-    const decoded = atob(authHeader.slice(6));
+    let decoded: string;
+    try {
+      decoded = atob(authHeader.slice(6));
+    } catch {
+      return unauthorized();
+    }
     const idx = decoded.indexOf(":");
     const user = decoded.slice(0, idx);
     const pass = decoded.slice(idx + 1);
@@ -79,12 +84,14 @@ export function proxy(request: NextRequest): NextResponse {
   const isProduction = process.env.NODE_ENV === "production";
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
 
+  const csp = contentSecurityPolicy(nonce, isProduction);
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("Content-Security-Policy", csp);
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   const headers = response.headers;
-  headers.set("Content-Security-Policy", contentSecurityPolicy(nonce, isProduction));
+  headers.set("Content-Security-Policy", csp);
   if (isProduction) {
     headers.set("Report-To", JSON.stringify({ group: "csp-endpoint", max_age: 86400, endpoints: [{ url: "/api/csp-report" }] }));
   }

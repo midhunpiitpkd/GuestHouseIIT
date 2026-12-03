@@ -235,3 +235,14 @@
 - Network:       http://127.0.0.1:3000
 ✓ Ready in 194ms
 ✓ Running next.config.ts took 181ms
+▲ Next.js 16.4.6
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 336ms
+✓ Running next.config.ts took 781ms
+[mail] smtp (smtp.gmail.com:465): 2 sent, 0 failed of 2 claimed
+▲ Next.js 16.4.6
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 208ms
+✓ Running next.config.ts took 184ms

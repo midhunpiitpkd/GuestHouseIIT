@@ -33,7 +33,9 @@ import {
 } from "./form-config";
 import {
   dietCountsError,
+  exclusiveMealOf,
   MAX_MEAL_DAYS,
+  MEAL_KEYS,
   mealLeadTimeError,
   mealPlanError,
   normalizeDietCounts,
@@ -927,6 +929,22 @@ export function bookingPayloadSchema(
     .superRefine((v, ctx) => {
       const message = checkOutOrderError(v.check_in, v.check_out);
       if (message) ctx.addIssue({ code: "custom", message, path: ["check_out"] });
+    })
+    .superRefine((v, ctx) => {
+      for (const day of v.meals) {
+        for (const meal of MEAL_KEYS) {
+          if (!day[meal]) continue;
+          const excl = exclusiveMealOf(meal);
+          if (excl && day[excl]) {
+            ctx.addIssue({
+              code: "custom",
+              message: "Lunch and Special Lunch cannot both be selected on the same day",
+              path: ["meals"],
+            });
+            return;
+          }
+        }
+      }
     })
     .superRefine((v, ctx) => {
       // Only once the dates are sound, so a mis-set AM/PM is not reported a

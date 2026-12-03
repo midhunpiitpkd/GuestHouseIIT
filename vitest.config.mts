@@ -22,7 +22,7 @@ export default defineConfig({
     include: ["tests/**/*.test.ts"],
     env: { TZ: "UTC" },
     // Store tests share one JSON file per worker; keep files isolated.
-    pool: "forks",
+    pool: "vmForks",
     // Store tests do real file I/O and run in parallel; the defaults (5 s /
     // 10 s) are too tight on a busy Windows machine.
     testTimeout: 30_000,

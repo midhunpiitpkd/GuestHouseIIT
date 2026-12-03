@@ -95,6 +95,7 @@ import {
   MEAL_CHANGE_NOTICE,
   mealSlot,
   mealSlotsFromChoices,
+  exclusiveMealOf,
   NO_MEALS,
   stayMealDays,
   totalMeals,
@@ -1917,17 +1918,18 @@ export function BookingForm({
                       type="button"
                       variant="outline"
                       size="sm"
-                      onClick={() =>
-                        onMealSlotsChange(
-                          new Set(
-                            mealDays.flatMap((day) =>
-                              MEAL_KEYS.filter((meal) => day.available[meal]).map((meal) =>
-                                mealSlot(day.date, meal)
-                              )
-                            )
-                          )
-                        )
-                      }
+                      onClick={() => {
+                        const selected = new Set<string>();
+                        for (const day of mealDays) {
+                          for (const meal of MEAL_KEYS) {
+                            if (!day.available[meal]) continue;
+                            const excl = exclusiveMealOf(meal);
+                            if (excl && selected.has(mealSlot(day.date, excl))) continue;
+                            selected.add(mealSlot(day.date, meal));
+                          }
+                        }
+                        onMealSlotsChange(selected);
+                      }}
                     >
                       Select all
                     </Button>

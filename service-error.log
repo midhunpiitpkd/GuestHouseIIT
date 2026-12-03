@@ -1854,3 +1854,93 @@ Error: "url" parameter is valid but internal response is invalid
     at ignore-listed frames {
   statusCode: 401
 }
+⨯ internal image response failed for /site/photos/hamsanandi-courtyard.jpg 401
+⨯ internal image response failed for /site/photos/bageshri-front.jpg 401
+⨯ internal image response failed for /iitpkd-logo.png 401
+⨯ internal image response failed for /site/photos/hamsanandi-block-entrance.jpg 401
+Error: "url" parameter is valid but internal response is invalid
+    at ignore-listed frames {
+  statusCode: 401
+}
+Error: "url" parameter is valid but internal response is invalid
+    at ignore-listed frames {
+  statusCode: 401
+}
+Error: "url" parameter is valid but internal response is invalid
+    at ignore-listed frames {
+  statusCode: 401
+}
+Error: "url" parameter is valid but internal response is invalid
+    at ignore-listed frames {
+  statusCode: 401
+}
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+createBooking failed error: new row for relation "bookings" violates check constraint "bookings_debit_subhead_check"
+    at async (C:\apps\GuestHouseIIT\.next\server\chunks\ssr\lib_20uonlac998ym._.js:1:89102)
+    at async Object.withTx (C:\apps\GuestHouseIIT\.next\server\chunks\ssr\lib_20uonlac998ym._.js:1:83037)
+    at async V (C:\apps\GuestHouseIIT\.next\server\chunks\ssr\_032iqmo6o5s03._.js:1:7744) {
+  length: 888,
+  severity: 'ERROR',
+  code: '23514',
+  detail: "Failing row contains (1e5d4c6c-096e-4f68-ac9b-7824584d74de, d556bbaf-f4d5-4b57-b1d3-e6a5a0eb5108, a1111111-1111-4111-8111-111111111111, employee, PENDING_GH_MANAGER, testing testing, 2026-12-03 12:00:00+05:30, 2026-12-10 10:00:00+05:30, 1, IITPKD-GH-2026-LUUBZ, null, null, null, 2026-12-03 12:55:50.534+05:30, 2026-12-03 12:55:50.534+05:30, [], f, official, null, null, room, null, null, f, null, f, 26279174-2b0e-4efd-ae9c-6bf2d57f37f2, null, null, null, project_grant, Test Dated 8900, null, null, null, null, null, null, null, null, null, '2026':4A 'gh':3A 'iitpkd':2A 'iitpkd-gh':1A 'luubz':5A 'test':6..., null, IIT Palakkad, null, 2026-12-03 12:55:50.534+05:30, null, null, null).",
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: 'public',
+  table: 'bookings',
+  column: undefined,
+  dataType: undefined,
+  constraint: 'bookings_debit_subhead_check',
+  file: 'execMain.c',
+  line: '2077',
+  routine: 'ExecConstraints'
+}
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+[form-config] ignoring the saved form_configs row for "employee": it is not a form configuration for that role. Open Form Builder and save, or press Reset to spec defaults, to replace it.
+Error: aborted
+    at ignore-listed frames {
+  code: 'ECONNRESET'
+}
+⨯ uncaughtException:  Error: aborted
+    at ignore-listed frames {
+  code: 'ECONNRESET'
+}

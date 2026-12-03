@@ -52,6 +52,7 @@ export function TariffPanel({
   bookingType,
   pricesIncludeGst,
   rules,
+  servesMeals,
   mealsOnly = false,
 }: {
   /** One row per category, with the room rate per guest house. */
@@ -204,7 +205,7 @@ export function TariffPanel({
           the meal grid a stay is offered - so the times on the page and the
           times the kitchen is held to are one value. Withheld where the guest
           house has no kitchen: there is nothing to state. */}
-      {(
+      {servesMeals && (
         <section
           aria-labelledby="catering-panel-heading"
           className="space-y-3 border border-border-strong bg-white p-4"
