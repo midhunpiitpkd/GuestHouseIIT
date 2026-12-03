@@ -20,6 +20,7 @@ import { Label } from "@/components/ui/label";
 import { resolvePrivacyRequestAction, type PrivacyRequestRow } from "@/app/actions/privacy";
 import { Textarea } from "@/components/ui/textarea";
 import { formatDate, formatDateTime } from "@/lib/format";
+import { qrCodeSvg } from "@/lib/qr";
 import type { MfaState } from "@/lib/auth";
 
 /**
@@ -111,11 +112,17 @@ export function SecurityManager({
           ) : enrolment ? (
             <div className="space-y-3">
               <p className="text-sm">
-                Add this key to your authenticator app (Google Authenticator, Aegis, 1Password), then type the
-                six-digit code it shows.
+                Scan this QR code with your authenticator app (Google Authenticator, Aegis, 1Password), or enter
+                the key manually. Then type the six-digit code it shows.
               </p>
-              <p className="rounded-md border bg-muted/40 p-3 font-mono text-sm break-all">{enrolment.secret}</p>
-              <p className="text-xs break-all text-muted-foreground">{enrolment.uri}</p>
+              <div
+                className="inline-block rounded-md border bg-white p-3"
+                dangerouslySetInnerHTML={{ __html: qrCodeSvg(enrolment.uri, 3) }}
+              />
+              <details className="text-sm">
+                <summary className="cursor-pointer text-muted-foreground">Manual entry key</summary>
+                <p className="mt-2 rounded-md border bg-muted/40 p-3 font-mono text-sm break-all">{enrolment.secret}</p>
+              </details>
               <div className="flex flex-wrap items-end gap-2">
                 <div className="space-y-1">
                   <Label htmlFor="mfa-code">Code from the app</Label>
