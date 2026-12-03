@@ -392,7 +392,7 @@ create table public.bookings (
     copy_to_emails is null or cardinality(copy_to_emails) <= 25
   ),
   constraint bookings_debit_subhead_check check (
-    debit_subhead is null or debit_head = 'project'
+    debit_subhead is null or debit_head = 'project_grant'
   ),
   constraint bookings_meal_diet_counts_shape check (
     meal_diet_counts is null
