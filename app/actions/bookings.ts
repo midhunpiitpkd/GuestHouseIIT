@@ -621,7 +621,8 @@ export async function createBooking(formData: FormData): Promise<ActionResult> {
     return { ok: true, reference: booking.booking_reference_id };
   } catch (e) {
     console.error("createBooking failed", e);
-    return { ok: false, error: "Something went wrong while submitting the booking" };
+    const detail = e instanceof Error ? e.message : String(e);
+    return { ok: false, error: `Something went wrong while submitting the booking: ${detail}` };
   }
 }
 
