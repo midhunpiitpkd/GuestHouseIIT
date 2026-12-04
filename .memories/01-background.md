@@ -21,6 +21,7 @@ All dates are 2026. The detail is in the dated sections of this file and in
 
 | Date | What happened |
 | --- | --- |
+| **4 Dec** | **QR code fix** (3 bugs in `lib/qr.ts`), **self-cancellation mail** (`booking.cancellation_requested.requester`), **sanction document attached** to reviewer and desk notification mails (`MailAttachmentRef` document kind). |
 | **25 Nov** | **Non-teaching staff self-booking type restriction aligned end to end:** the form and client/server schema use the profile-aware allowed types; all on-behalf booking types remain unchanged. |
 | **25 Nov, later** | **Non-teaching staff on-behalf targets made Personal-only too:** the target-based rule reaches the search label, debit-head context, form and server validation; faculty targets remain Official-only. |
 | **23 Nov** | **Chain meal booking** (date ranges with weekend opt-in), **staff-for-faculty booking** (any non-teaching staff for any faculty), **non-teaching staff restricted to personal-only** for self-booking, **configurable on-behalf booking** (console section, `on_behalf_config` table, `for_staff` param), **invoice PDF layout** branches on `booking_type`. |
@@ -1807,3 +1808,11 @@ instructions for using it.
 | # | What was asked | Status |
 | --- | --- | --- |
 | 1 | Allow only Personal when booking on behalf of a non-teaching employee | **Done.** `onBehalfBookingTypes(target)` now returns `["personal"]` for non-teaching staff targets. The same target-specific list drives the picker label, form, debit-head context and server validation. Faculty targets remain Official-only, including when a non-teaching employee is the booker. |
+
+## Round of 4 December 2026 - QR code fix, self-cancellation mail, document attachments
+
+| # | What was asked | Status |
+| --- | --- | --- |
+| 1 | TOTP QR code not scanning in Google Authenticator | **Done.** Three bugs in `lib/qr.ts` fixed: RS coefficient order, data placement direction, format info second copy (14→15 positions) |
+| 2 | Self-cancellation should send a confirmation mail to the requester | **Done.** New event `booking.cancellation_requested.requester`, template, threading, template-config |
+| 3 | Sanction document (Special Budget) should be attached to notification emails | **Done.** `MailAttachmentRef` extended with `document` kind; attached to reviewer submission, forwarding and desk allocation mails |

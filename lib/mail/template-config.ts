@@ -88,6 +88,10 @@ export const MAIL_EVENT_NOTES: Record<MailEventKey, { audience: string; when: st
     audience: "To: the guest house desk. CC: the Copy-to list.",
     when: "Alongside the requester's confirmation, as the desk's record.",
   },
+  "booking.cancellation_requested.requester": {
+    audience: "The person who made the booking",
+    when: "Immediately after they request a cancellation, confirming the request was received.",
+  },
   "booking.cancellation_requested.manager": {
     audience: "To: the Guest House Manager, who decides. CC: the Copy-to list (whoever reviewed it).",
     when: "When a requester asks to cancel a booking that is holding rooms.",

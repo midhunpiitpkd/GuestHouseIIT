@@ -8231,3 +8231,29 @@ self-booking list.
 > self-booking rule. A non-teaching employee booking for a faculty target still
 > uses the faculty member's Official-only list.
 
+### 4 December 2026 — Self-cancellation mail and document attachments
+
+**Self-cancellation mail.** When a requester cancels their own booking
+(`cancelBooking` → `CANCELLATION_REQUESTED`), no mail went to them — only the
+manager was notified. The requester now receives
+`booking.cancellation_requested.requester`, threaded on the booking, with
+`requesterCopyTo` as CC.
+
+**Why mail the requester?** A cancellation request is not instant — the manager
+decides. Without confirmation the requester has no proof they asked, and no
+assurance the system heard them. The same pattern as
+`booking.submitted.requester`.
+
+**Sanction document attached to reviewer mail.** The Special Budget sanction
+document (`debit_document_url`) was stored and viewable in the portal but never
+attached to email. Reviewers and the desk now receive it on the submission,
+forwarding and allocation mails. `MailAttachmentRef` gains a `document` kind;
+`resolveAttachments` reads the file from `.uploads/` at dispatch time, the same
+pattern as the invoice PDF.
+
+**Why at dispatch time, not at queue time?** The same reasoning as the invoice:
+the bytes are never stored in the outbox, so a retry re-reads the file. A
+document deleted between queuing and sending fails the send (and retries),
+which is correct — sending a mail that says "document attached" with nothing
+attached would be worse than sending late.
+

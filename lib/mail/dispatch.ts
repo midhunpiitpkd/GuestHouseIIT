@@ -1,3 +1,5 @@
+import fs from "fs";
+import pathMod from "path";
 import { getStore } from "@/lib/store";
 import { mailConfig } from "./config";
 import { getMailer } from "./index";
@@ -110,6 +112,20 @@ async function resolveAttachments(refs: MailAttachmentRef[] | undefined): Promis
         filename: invoiceFilename(invoice.document),
         contentType: "application/pdf",
         content: renderInvoicePdf(invoice.document, invoice),
+      });
+    } else if (ref.kind === "document") {
+      const file = pathMod.join(process.cwd(), ".uploads", ref.path);
+      if (!fs.existsSync(file)) throw new Error(`Document ${ref.path} to attach was not found`);
+      const ext = pathMod.extname(file).toLowerCase();
+      const type =
+        ext === ".pdf" ? "application/pdf" :
+        ext === ".png" ? "image/png" :
+        ext === ".webp" ? "image/webp" :
+        "image/jpeg";
+      out.push({
+        filename: ref.filename,
+        contentType: type,
+        content: new Uint8Array(fs.readFileSync(file)),
       });
     }
   }

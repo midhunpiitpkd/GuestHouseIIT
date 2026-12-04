@@ -907,6 +907,7 @@ are the rules the form applies.
 | `booking.rejected.requester` | Rejected — the reason verbatim | Requester | Booking's Copy to |
 | `booking.allocated.requester` | Rooms allocated, check-in, what ID to carry | Requester | Booking's Copy to |
 | `booking.allocated.desk` | Allocation record | Manager + caretaker | Approval chain |
+| `booking.cancellation_requested.requester` | Cancellation request confirmed (4 Dec 2026) | Requester | Booking's Copy to |
 | `booking.cancellation_requested.manager` | Cancellation requested | Manager | Approval chain |
 | `booking.cancellation_decided.requester` | Cancellation approved / declined | Requester | Booking's Copy to |
 | `booking.cancelled.requester` / `.desk` | Cancelled (by the office) | Requester / the desk if rooms were held | Copy to / approval chain |
@@ -1054,6 +1055,7 @@ requester CC).
 | Rejected | Requester | — | **The reason, verbatim** |
 | Rooms allocated | Requester | — | Room numbers, check-in, what ID to carry |
 | Rooms allocated | Manager + caretaker | Copy to | Copy for the desk register |
+| Cancellation requested | Requester (4 Dec 2026) | Booking's Copy to | Confirmation that the request was received; the manager will decide |
 | Cancellation requested | Manager (decides) | Copy to (whoever reviewed it) | Reason; rooms stay held until they decide |
 | Cancellation decided | Requester | — | Outcome, and that the booking stands if declined |
 | Cancelled | Requester (unless they did it); desk if rooms were held | Copy to, on the desk mail | Reason |
@@ -1072,6 +1074,19 @@ already sent CC (`SmtpMailer`, `FileMailer` writes a `Cc:` header,
 `DryRunMailer` logs it), so Phase 2 needed **no migration** — the change is who
 goes in it. Addresses the office adds to a template's CC in Email Templates are
 merged into the same CC line.
+
+#### Attachments
+
+Two kinds of attachment, resolved at dispatch time (`resolveAttachments` in
+`dispatch.ts`) — the bytes are never kept in the outbox.
+
+| Kind | What | On which mails |
+| --- | --- | --- |
+| `invoice` | The issued invoice PDF, rendered from its snapshot | `invoice.issued.accounts` |
+| `document` | The uploaded sanction document (`debit_document_url`, Special Budget, 4 Dec 2026) | `booking.submitted.reviewer`, `booking.pending.reviewer`, `booking.allocated.desk` |
+
+`MailAttachmentRef` in `types.ts` is the discriminated union; the dispatcher
+reads the file from `.uploads/` for a document kind.
 
 **Digests matter more than they look.** Per-request mail to a warden during
 fest week trains them to filter the portal into spam, and then the portal stops

@@ -61,7 +61,7 @@ Tailwind v4 · shadcn/ui · zod 4 · react-hook-form · PostgreSQL (direct via
 **Node 22 or newer**; see the root [`setup.md`](../setup.md) for runtime and
 deployment requirements.
 
-**Latest, 25 Nov 2026:** non-teaching staff self-booking and bookings raised on their behalf are Personal-only; faculty targets remain Official-only. The form and server validation use the same target-aware list. See [99-recent-changes.md](99-recent-changes.md).
+**Latest, 4 Dec 2026:** QR code fix (3 bugs in `lib/qr.ts`), self-cancellation mail to the requester, sanction document attached to reviewer notification mails. See [99-recent-changes.md](99-recent-changes.md).
 
 **Status, 8 Nov 2026 (historical).** The current round found what the move off Supabase
 had left behind: `guesthouse_dev` held nine meal rates and **no room rate at

@@ -30,6 +30,7 @@ export type MailEventKey =
   | "booking.rejected.requester"
   | "booking.allocated.requester"
   | "booking.allocated.desk"
+  | "booking.cancellation_requested.requester"
   | "booking.cancellation_requested.manager"
   | "booking.cancellation_requested.reviewer"
   | "booking.cancellation_decided.requester"
@@ -56,6 +57,7 @@ export const MAIL_EVENT_LABELS: Record<MailEventKey, string> = {
   "booking.rejected.requester": "Request rejected",
   "booking.allocated.requester": "Rooms allocated",
   "booking.allocated.desk": "Allocation record (desk)",
+  "booking.cancellation_requested.requester": "Cancellation request confirmed",
   "booking.cancellation_requested.manager": "Cancellation requested",
   "booking.cancellation_requested.reviewer": "Cancellation requested (for information - retired, now CC)",
   "booking.cancellation_decided.requester": "Cancellation decided",
@@ -100,6 +102,7 @@ export const MAIL_THREAD_OF: Partial<Record<MailEventKey, MailThreadKind>> = {
   "booking.submitted.reviewer": "booking",
   "booking.pending.reviewer": "booking",
   "booking.allocated.desk": "booking",
+  "booking.cancellation_requested.requester": "booking",
   "booking.cancellation_requested.manager": "booking",
   "booking.cancellation_requested.reviewer": "booking",
   "booking.cancelled.desk": "booking",
@@ -209,7 +212,9 @@ export interface NewEmailInput {
   attachments?: MailAttachmentRef[];
 }
 
-export type MailAttachmentRef = { kind: "invoice"; invoice_id: string };
+export type MailAttachmentRef =
+  | { kind: "invoice"; invoice_id: string }
+  | { kind: "document"; path: string; filename: string };
 
 /** A file ready for the transport. */
 export interface OutboundAttachment {

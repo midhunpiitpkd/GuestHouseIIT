@@ -459,6 +459,25 @@ export function cancellationRequestedToManager(
   };
 }
 
+export function cancellationRequestedToRequester(
+  booking: BookingWithDetails,
+  reason: string
+): EmailDocument {
+  return {
+    heading: "Your cancellation request has been received",
+    preheader: `${booking.booking_reference_id} - cancellation requested. The Guest House Manager will review it.`,
+    blocks: [
+      {
+        kind: "paragraph",
+        text: `Your request to cancel booking ${booking.booking_reference_id} has been received. The Guest House Manager will review it and you will be notified of the decision.`,
+      },
+      { kind: "callout", tone: "info", title: "Reason given", lines: [reason] },
+      bookingFacts(booking),
+      { kind: "button", label: "View your bookings", href: portalUrl("/dashboard") },
+    ],
+  };
+}
+
 /**
  * The same cancellation, told to whoever reviewed the request - for
  * information only.

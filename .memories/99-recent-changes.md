@@ -4,30 +4,54 @@ This file is **replaced** every round, not appended to. The round before this
 one is written up in [01-background.md](01-background.md) and
 [02-decisions.md](02-decisions.md).
 
-## Round of 25 November 2026 - Personal-only on-behalf booking for non-teaching staff
+## Round of 4 December 2026 - QR code fix, self-cancellation mail, document attachments
 
-Configured non-teaching staff targets now have only the Personal booking type
-when another employee books on their behalf. `onBehalfBookingTypes(target)` in
-`lib/booking-types.ts` is the shared rule used by the booking page and
-`createBooking`; its list flows through `BookingContext` to debit-head
-resolution, the form, and server-side validation.
+Three changes this round:
 
-The target picker and Booking on Behalf settings now state the Personal-only
-rule. Faculty targets remain Official-only, including when a non-teaching
-employee is the booker. Non-teaching employees' own bookings remain
-Personal-only. The role-level employee list, existing bookings, invoice logic,
-database records, and database schema are unchanged.
+### 1. QR code fix (`lib/qr.ts`)
+
+The TOTP enrolment QR code was not scanning in Google Authenticator. Three bugs
+in the minimal QR code generator:
+
+- **RS encoding coefficient order**: the LFSR XOR'd ascending-order generator
+  coefficients with descending-order result positions. Fixed by reversing the
+  index to `gen[ecCount - 1 - j]`.
+- **Data placement direction**: the first column pair went top-to-bottom instead
+  of bottom-to-top per ISO 18004. Fixed by inverting the `isUpward` boolean.
+- **Format info second copy**: had 14 positions instead of 15, missing bit 7 at
+  `(8, n-8)`. Added the missing position and changed the loop bound to 15.
+
+Three new structural tests added in `tests/qr.test.ts`: finder patterns, dark
+module placement, module count.
+
+### 2. Self-cancellation mail (`booking.cancellation_requested.requester`)
+
+When a requester cancels their own booking, they now receive a confirmation
+email. Previously only the manager was notified.
+
+- New `MailEventKey`: `booking.cancellation_requested.requester`
+- New template: `cancellationRequestedToRequester()` in `lib/mail/templates.ts`
+- Updated `notifyCancellationRequested()` in `lib/mail/notify.ts` to queue a
+  message to the requester with `requesterCopyTo` as CC
+- Threaded on the booking (`MAIL_THREAD_OF`)
+- Event config added in `lib/mail/template-config.ts`
+
+### 3. Sanction document attached to reviewer mail
+
+The uploaded sanction document (`debit_document_url`, for Special Budget
+bookings) is now attached to reviewer and desk notification emails:
+
+- Extended `MailAttachmentRef` union with `{ kind: "document"; path: string; filename: string }`
+- `resolveAttachments()` in `lib/mail/dispatch.ts` reads the file from
+  `.uploads/` at dispatch time and attaches it
+- Document attached to: `booking.submitted.reviewer`,
+  `booking.pending.reviewer`, `booking.allocated.desk`
+- Helper `debitDocumentAttachments()` in `lib/mail/notify.ts` builds the ref
+  from a booking's `debit_document_url`
 
 ### Verification
 
-- `npm test -- tests/booking-rules.test.ts` - 14 tests passed.
-- `npm test` - 727 tests passed.
-- `npm run typecheck` - passed.
-- `npm run lint` - passed with one existing unused `wordmarkJpg` warning in
-  `lib/invoice-pdf.ts`.
-- `npm run check:memories` - passed.
-- `git diff --check` - passed; Git reported line-ending conversion warnings
-  for existing working-copy files.
-- `npm run build` was not run: an existing `next dev` was listening on port
-  3000, and the project notes warn that a build overwrites `.next` and stops
-  that server.
+- `npm test` - 737 tests passed
+- `npm run typecheck` - passed
+- `npm run lint` - passed (two pre-existing warnings)
+- `npm run build` - passed

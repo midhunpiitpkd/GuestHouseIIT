@@ -1,3 +1,4 @@
+import pathMod from "path";
 import { getStore } from "@/lib/store";
 import type { BookingStatus, BookingWithDetails, Profile } from "@/lib/types";
 import { mailConfig, portalUrl } from "./config";
@@ -28,7 +29,7 @@ import {
   dailyThreadRoot,
   dailyThreadSubject,
 } from "./thread";
-import type { MailEventKey, NewEmailInput } from "./types";
+import type { MailAttachmentRef, MailEventKey, NewEmailInput } from "./types";
 
 /**
  * The guest house's edits to the automatic mails, keyed by event.
@@ -249,6 +250,18 @@ async function freshBooking(bookingId: string): Promise<BookingWithDetails | nul
   return getStore().getBooking(bookingId);
 }
 
+/**
+ * If the booking has an uploaded sanction document (Special Budget), return
+ * an attachment ref so the dispatcher can include it. The file is read at
+ * send time, not now.
+ */
+function debitDocumentAttachments(booking: BookingWithDetails): MailAttachmentRef[] {
+  if (!booking.debit_document_url) return [];
+  const stored = booking.debit_document_url.replace(/^\/api\/documents\//, "");
+  const ext = pathMod.extname(stored) || ".pdf";
+  return [{ kind: "document", path: stored, filename: `sanction-document${ext}` }];
+}
+
 // ------------------------------------------------------------------ events
 
 /** A new request: acknowledge it, and tell whoever has to decide. */
@@ -282,6 +295,7 @@ export async function notifyBookingSubmitted(bookingId: string): Promise<void> {
             subjectText: "New request awaiting your review",
             doc: t.awaitingReview(booking, reviewers[0]),
             stamp,
+            attachments: debitDocumentAttachments(booking),
           }
         : null,
     ]);
@@ -333,6 +347,7 @@ export async function notifyTierApproved(
               forwardedBy: approver.full_name,
             }),
             stamp,
+            attachments: debitDocumentAttachments(booking),
           }
         : null,
     ]);
@@ -401,6 +416,7 @@ export async function notifyRoomsAllocated(bookingId: string, manager: Profile):
             subjectText: "Allocation recorded",
             doc: t.allocatedToDesk(booking, manager.full_name),
             stamp,
+            attachments: debitDocumentAttachments(booking),
           }
         : null,
     ]);
@@ -427,8 +443,19 @@ export async function notifyCancellationRequested(bookingId: string, reason: str
     if (!booking) return;
     const managers = await managerRecipients();
     const copyTo = await copyToAddresses(booking);
+    const requester = requesterRecipient(booking);
+    const requesterCc = await requesterCopyTo(booking);
 
     await queueMessages([
+      requester && {
+        eventKey: "booking.cancellation_requested.requester" as const,
+        booking,
+        to: [requester.email],
+        cc: requesterCc,
+        subjectText: "Cancellation request received",
+        doc: t.cancellationRequestedToRequester(booking, reason),
+        stamp: booking.updated_at,
+      },
       managers.length > 0
         ? {
             eventKey: "booking.cancellation_requested.manager",
