@@ -20,6 +20,7 @@ import { countBedGuests, countInfants, hasInfant } from "@/lib/occupancy";
 import { canExportPdf, historyScope } from "@/lib/workflow";
 import { invoiceHeadLabel } from "@/lib/debit-heads";
 import { formatDate, formatDateTime } from "@/lib/format";
+import { logActionError } from "@/lib/error-log-server";
 
 /**
  * One booking, flattened and pre-formatted for the report. The action returns
@@ -216,6 +217,7 @@ export async function exportHistoryPdf(queryString: string): Promise<PdfExportRe
     };
   } catch (e) {
     console.error("exportHistoryPdf failed", e);
+    await logActionError(null, "exportHistoryPdf", e);
     return { ok: false, error: "Something went wrong while generating the report" };
   }
 }

@@ -8,6 +8,7 @@ import { recordAudit } from "@/lib/audit-server";
 import { requireUser } from "@/lib/auth";
 import { planProjectImport, type Project, type ProjectImportPlan } from "@/lib/projects";
 import { getStore } from "@/lib/store";
+import { logActionError } from "@/lib/error-log-server";
 import type { Profile } from "@/lib/types";
 import type { ActionResult } from "./bookings";
 
@@ -35,6 +36,7 @@ function fail(e: unknown): ActionResult {
       error: "The projects table is not there yet - apply scripts/init-postgres.sql (table: projects).",
     };
   }
+  logActionError(null, "projects", e).catch(() => {});
   return { ok: false, error: e instanceof Error ? e.message : "Something went wrong" };
 }
 

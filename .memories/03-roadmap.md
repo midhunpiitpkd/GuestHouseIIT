@@ -1,5 +1,19 @@
 # Roadmap — what is open, in priority order
 
+## Opened by the 4 December 2026 round (Error Log)
+
+1. **Migration 38 for `error_log`.** The table is in
+   `scripts/init-postgres.sql` for fresh installs but existing databases need a
+   migration file. One `CREATE TABLE`, one index, RLS enabled with no
+   `authenticated` policy. `PostgresStore.appendErrorLog` degrades silently
+   without the table, so this is non-blocking.
+2. **No tests for the error log.** The store methods, server actions and console
+   component have no test coverage. A unit test for `errorLogMatches` and
+   store-level tests (mock and pg) would be the minimum.
+3. **`logActionError` passes `null` for the user.** A future improvement could
+   hoist user resolution above the try block in high-traffic actions so the log
+   carries the email, but the action name and stack trace are sufficient today.
+
 ## Opened by the 23 November 2026 round (continued)
 
 1. **Migration 37 for `on_behalf_config`.** The table is in

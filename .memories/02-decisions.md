@@ -8257,3 +8257,47 @@ document deleted between queuing and sending fails the send (and retries),
 which is correct — sending a mail that says "document attached" with nothing
 attached would be worse than sending late.
 
+## Error Log console section (4 Dec 2026)
+
+**The problem.** Every catch block in a server action returns a generic
+"Something went wrong" to the user, with the real error only in `console.error`.
+On a production deployment there is no shell - the developer cannot see the
+server's stdout. So every user report becomes "it did not work" with no stack
+trace, no action name and no account to reproduce from.
+
+**The solution.** A new `error_log` table (migration 38) and a helper
+`logActionError(user, action, error)` that **never throws** - a logging failure
+must not mask the original error. Wired into every action file's catch block
+(14 files). The developer sees everything from Console -> Error Log: timestamp,
+user, action name, error message, click to expand the full stack trace.
+Searchable by action and free text, clearable.
+
+**Why `null` for the user in catch blocks.** `requireUser()` runs inside the
+try block and its result is scoped there. Options considered: (a) hoist the
+`const user` declaration above the try - too invasive across 14 files and 50+
+catch blocks; (b) call `getCurrentUser()` inside each catch - an extra DB call
+on every error path; (c) pass `null` and rely on the action name + stack trace
+to identify what happened. Option (c) chosen: the action name narrows which
+function failed, the stack trace names the line, and the error message names
+the user's data (`booking_id`, etc) often enough to reconstruct. The email is
+a convenience, not a requirement.
+
+**Why fire-and-forget in synchronous `fail()` helpers.** Eight action files
+centralise their catch return in a `fail(e)` helper that returns
+`{ ok: false, error: ... }`. The helper is synchronous (it returns, not
+awaits). `logActionError` is async (it writes to the store), so it is called
+as `logActionError(...).catch(() => {})` - fire-and-forget - which is safe
+because the helper already swallows its own errors internally. The alternative -
+making `fail` async - would require `await fail(e)` in every catch block,
+which is a larger change for no benefit.
+
+**Why PostgresStore's `appendErrorLog` has a double try/catch.** The table
+may not exist on a database that has not applied migration 38. The outer
+try/catch in `logActionError` swallows the error, but the inner one in the
+store avoids a noisy stack trace in the server log for a known condition.
+
+**Modelled on the audit log.** `lib/audit.ts` / `lib/audit-server.ts` /
+`components/admin/audit-log.tsx` were the architectural template: pure types in
+a `lib/` file, a server-only writer that never throws, the store interface
+carrying the methods, and a console section with search and a table.
+

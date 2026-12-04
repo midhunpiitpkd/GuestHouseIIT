@@ -29,6 +29,7 @@ import { instituteDate, instituteIso, toInstituteDateTimeValue } from "@/lib/tz"
 import type { BookingStatus, MealDietCounts, MealPlan } from "@/lib/types";
 import { includesMeals, RoomClashError, STATUS_LABELS } from "@/lib/types";
 import { reinstateMissedError, ROOM_HOLDING_STATUSES, statusBeforeMissed } from "@/lib/workflow";
+import { logActionError } from "@/lib/error-log-server";
 import type { ActionResult } from "./bookings";
 
 /**
@@ -160,6 +161,7 @@ export async function updateBookingStay(
   } catch (e) {
     if (e instanceof RoomClashError) return { ok: false, error: e.message };
     console.error("updateBookingStay failed", e);
+    await logActionError(null, "updateBookingStay", e);
     return { ok: false, error: "Something went wrong while updating the booking" };
   }
 }
@@ -233,6 +235,7 @@ export async function updateBookingMeals(
     return { ok: true };
   } catch (e) {
     console.error("updateBookingMeals failed", e);
+    await logActionError(null, "updateBookingMeals", e);
     return { ok: false, error: "Something went wrong while updating the meals" };
   }
 }
@@ -322,6 +325,7 @@ export async function reassignRooms(
   } catch (e) {
     if (e instanceof RoomClashError) return { ok: false, error: e.message };
     console.error("reassignRooms failed", e);
+    await logActionError(null, "reassignRooms", e);
     return { ok: false, error: "Something went wrong while reassigning rooms" };
   }
 }
@@ -369,6 +373,7 @@ export async function managerCancelBooking(
     return { ok: true };
   } catch (e) {
     console.error("managerCancelBooking failed", e);
+    await logActionError(null, "managerCancelBooking", e);
     return { ok: false, error: "Something went wrong while cancelling" };
   }
 }
@@ -429,6 +434,7 @@ export async function reinstateMissedBooking(
     return { ok: true };
   } catch (e) {
     console.error("reinstateMissedBooking failed", e);
+    await logActionError(null, "reinstateMissedBooking", e);
     return { ok: false, error: "Something went wrong while reinstating the request" };
   }
 }
@@ -478,6 +484,7 @@ export async function reinstateBooking(
     return { ok: true };
   } catch (e) {
     console.error("reinstateBooking failed", e);
+    await logActionError(null, "reinstateBooking", e);
     return { ok: false, error: "Something went wrong while reinstating the booking" };
   }
 }

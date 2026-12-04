@@ -550,6 +550,15 @@ export interface DataStore {
   onBehalfTargetIds(bookerProfileId: string): Promise<string[]>;
   addOnBehalfEntry(targetProfileId: string, bookerProfileId: string, createdBy: string): Promise<OnBehalfEntry>;
   removeOnBehalfEntry(id: string): Promise<void>;
+
+  // ---- error log (migration 38) ----------------------------------------
+
+  /** Append one error entry. Never throws — a logging failure must not mask the original error. */
+  appendErrorLog(entry: import("@/lib/error-log").NewErrorLogEntry): Promise<void>;
+  /** Newest first. */
+  listErrorLog(filter: import("@/lib/error-log").ErrorLogFilter): Promise<import("@/lib/error-log").ErrorLogEntry[]>;
+  /** Drop every row. Returns how many were removed. */
+  clearErrorLog(): Promise<number>;
 }
 
 export interface OnBehalfEntry {

@@ -13,6 +13,7 @@ import {
   isDefaultAdminPassword,
 } from "@/lib/admin-lock";
 import { getStore } from "@/lib/store";
+import { logActionError } from "@/lib/error-log-server";
 import { isNonTeachingStaff } from "@/lib/staff-booking";
 import type { ActionResult } from "./bookings";
 import type { Profile } from "@/lib/types";
@@ -38,6 +39,7 @@ async function requireConsole(section: ConsoleSection): Promise<Profile> {
 }
 
 function fail(e: unknown): ActionResult {
+  logActionError(null, "onBehalf", e).catch(() => {});
   return { ok: false, error: e instanceof Error ? e.message : "Something went wrong" };
 }
 

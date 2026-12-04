@@ -1730,6 +1730,23 @@ alter table public.on_behalf_config enable row level security;
 
 create index on_behalf_config_booker_idx on public.on_behalf_config (booker_profile_id);
 
+-- ------------------------------ error_log (migration 38) -----------------
+-- Failed server actions: a developer-only diagnostic log of every unhandled
+-- throw that a user saw as "Something went wrong". Not append-only (the
+-- developer may clear it), and no retention requirement.
+create table public.error_log (
+  id              uuid primary key default gen_random_uuid(),
+  timestamp       timestamptz not null default now(),
+  user_id         uuid references public.profiles (id) on delete set null,
+  user_email      text,
+  action          text not null,
+  error_message   text not null,
+  error_stack     text
+);
+alter table public.error_log enable row level security;
+
+create index error_log_timestamp_idx on public.error_log (timestamp desc);
+
 -- ========================== SEED DATA =====================================
 
 -- The tariff sheet is **not** seeded here (8 Nov 2026). It used to be, and

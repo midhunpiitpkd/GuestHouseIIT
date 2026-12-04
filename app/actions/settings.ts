@@ -24,6 +24,7 @@ import { getOfficialEmails, getRules } from "@/lib/settings-server";
 import { isInstituteEmail } from "@/lib/site";
 import { getStore } from "@/lib/store";
 import { BufferClashError, type Profile } from "@/lib/types";
+import { logActionError } from "@/lib/error-log-server";
 import type { ActionResult } from "./bookings";
 
 /**
@@ -75,7 +76,8 @@ async function requireSettingsConsole(): Promise<Profile> {
   return user;
 }
 
-function fail(e: unknown): ActionResult {
+function fail(e: unknown, action?: string): ActionResult {
+  logActionError(null, action ?? "settings", e).catch(() => {});
   const code = (e as { code?: string } | null)?.code;
   if (code === "42P01" || code === "PGRST205") {
     return {

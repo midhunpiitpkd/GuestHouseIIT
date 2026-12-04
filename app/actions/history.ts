@@ -22,6 +22,7 @@ import {
 } from "@/lib/types";
 import { historyScope, isRequesterHistory } from "@/lib/workflow";
 import { formatDateTime } from "@/lib/format";
+import { logActionError } from "@/lib/error-log-server";
 
 export type ExportResult =
   | { ok: true; csv: string; filename: string; rows: number }
@@ -144,6 +145,7 @@ export async function exportHistoryCsv(queryString: string): Promise<ExportResul
     };
   } catch (e) {
     console.error("exportHistoryCsv failed", e);
+    await logActionError(null, "exportHistoryCsv", e);
     return { ok: false, error: "Something went wrong while preparing the export" };
   }
 }

@@ -9,6 +9,7 @@ import { recordAudit } from "@/lib/audit-server";
 import { getStore } from "@/lib/store";
 import { canBeFacultyAdvisor } from "@/lib/club-booking";
 import { isStudentBody, parentError, type Unit, type UnitKind } from "@/lib/units";
+import { logActionError } from "@/lib/error-log-server";
 import type { ActionResult } from "./bookings";
 
 /**
@@ -46,6 +47,7 @@ function fail(e: unknown): ActionResult {
         "Faculty Advisors are not in the database yet - apply scripts/init-postgres.sql (column: units.faculty_advisor_id).",
     };
   }
+  logActionError(null, "units", e).catch(() => {});
   return { ok: false, error: e instanceof Error ? e.message : "Something went wrong" };
 }
 

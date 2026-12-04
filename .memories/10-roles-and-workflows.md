@@ -522,7 +522,8 @@ A deliberate **subset** of the manager's console — reception.
   **All Bookings** (force a status — audit-logged, refuses Occupied before
   check-in — and hard delete), **Settings** (the rules, hostels; the official
   whitelist is now also on Portal Settings, 18 Nov 2026), **Audit Log**,
-  **Console Access** (the console password).
+  **Console Access** (the console password), **Error Log** (failed server
+  actions with stack traces, 4 Dec 2026).
 - **Lifecycle operations** (18 Nov 2026): Mark Occupied (at any time, like the
   GHM), Mark Vacated, **direct APPROVED → VACATED**, Manage (extend, move
   check-in). Added to `LIFECYCLE_ROLES` alongside the desk.
@@ -562,6 +563,7 @@ A deliberate **subset** of the manager's console — reception.
 | Settings | `/admin/settings` | — | ✓ |
 | Audit Log | `/admin/audit` | — | ✓ |
 | Console Access | `/admin/access` | — | ✓ |
+| Error Log | `/admin/errors` | — | ✓ |
 
 Every section's actions re-check the role and the unlock on the server
 (`requireConsole(section)`), not just the page.

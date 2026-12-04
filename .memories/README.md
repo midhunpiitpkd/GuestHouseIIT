@@ -61,7 +61,7 @@ Tailwind v4 · shadcn/ui · zod 4 · react-hook-form · PostgreSQL (direct via
 **Node 22 or newer**; see the root [`setup.md`](../setup.md) for runtime and
 deployment requirements.
 
-**Latest, 4 Dec 2026:** QR code fix (3 bugs in `lib/qr.ts`), self-cancellation mail to the requester, sanction document attached to reviewer notification mails. See [99-recent-changes.md](99-recent-changes.md).
+**Latest, 4 Dec 2026:** Developer error log — new console section recording every failed server action (migration 38, `logActionError` wired into ~20 catch blocks). See [99-recent-changes.md](99-recent-changes.md).
 
 **Status, 8 Nov 2026 (historical).** The current round found what the move off Supabase
 had left behind: `guesthouse_dev` held nine meal rates and **no room rate at
@@ -158,8 +158,8 @@ of Google's account chooser.
 **Numbers.** 13 roles (12 active) ·
 13 booking statuses · 9 debitable heads, mapped across **34 office mailboxes** ·
 **29 demo accounts** · 6 demo bookings · 23 real rooms · **25 photographs** ·
-**726 unit tests** · **39 PostgreSQL checks** · 50 end-to-end journeys ·
-15 console sections · **5 invoice layout versions** · **34 tariff rows** (the
+**737 unit tests** · **39 PostgreSQL checks** · 50 end-to-end journeys ·
+16 console sections · **5 invoice layout versions** · **34 tariff rows** (the
 office's Category I / II / III sheet plus special lunch, in force from 5 Nov
 2026) · **4 meal types** (breakfast, lunch, special lunch, dinner).
 

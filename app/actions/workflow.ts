@@ -24,6 +24,7 @@ import { getStore } from "@/lib/store";
 import { BOOKING_CATEGORY_ROLES, type Profile, type ServiceType } from "@/lib/types";
 import type { Unit } from "@/lib/units";
 import { ACTIVE_STATUSES, routeStagesFor, skippedStages } from "@/lib/workflow";
+import { logActionError } from "@/lib/error-log-server";
 import type { ActionResult } from "./bookings";
 
 /**
@@ -60,6 +61,7 @@ function fail(e: unknown): ActionResult {
         "The settings table is not there yet - apply scripts/init-postgres.sql (table: app_settings).",
     };
   }
+  logActionError(null, "workflow", e).catch(() => {});
   return { ok: false, error: e instanceof Error ? e.message : "Something went wrong" };
 }
 

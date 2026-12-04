@@ -25,6 +25,7 @@ import { getStore } from "@/lib/store";
 import { instituteIso } from "@/lib/tz";
 import { RoomClashError, type Profile, type RoomType } from "@/lib/types";
 import { actsAsRequester, canUpdateLifecycle } from "@/lib/workflow";
+import { logActionError } from "@/lib/error-log-server";
 import type { ActionResult } from "./bookings";
 
 /**
@@ -40,6 +41,7 @@ function fail(e: unknown, what: string): { ok: false; error: string } {
   if (code === "42P01" || code === "PGRST205" || code === "42703") {
     return { ok: false, error: "Apply scripts/init-postgres.sql first (table: room_blocks)." };
   }
+  logActionError(null, what, e).catch(() => {});
   console.error(`[operations] ${what} failed`, e);
   return { ok: false, error: e instanceof Error ? e.message : `Something went wrong while ${what}` };
 }

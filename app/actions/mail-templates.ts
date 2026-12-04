@@ -13,6 +13,7 @@ import {
 } from "@/lib/mail/template-config";
 import { MAIL_EVENT_LABELS, RETIRED_MAIL_EVENTS, type MailEventKey } from "@/lib/mail/types";
 import { getStore } from "@/lib/store";
+import { logActionError } from "@/lib/error-log-server";
 import type { ActionResult } from "./bookings";
 
 /**
@@ -35,6 +36,7 @@ async function requireMailConsole() {
 
 function fail(e: unknown): ActionResult {
   if (isMissingTable(e)) return { ok: false, error: MAIL_TEMPLATES_MIGRATION_HINT };
+  logActionError(null, "mailTemplates", e).catch(() => {});
   return { ok: false, error: e instanceof Error ? e.message : "Something went wrong" };
 }
 

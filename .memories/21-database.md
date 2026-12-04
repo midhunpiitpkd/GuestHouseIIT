@@ -1,5 +1,29 @@
 # Database
 
+## `error_log` table (4 December 2026, migration 38 in init-postgres.sql only)
+
+Added to `scripts/init-postgres.sql` for fresh installs. Columns: `id` (uuid
+PK), `timestamp` (timestamptz, default now()), `user_id` (FK to profiles, on
+delete set null), `user_email` (text), `action` (text, not null),
+`error_message` (text, not null), `error_stack` (text). RLS enabled, no
+`authenticated` policy. Indexed on `timestamp DESC`.
+
+**Migration 38 file is not yet written** in `supabase/migrations/`. Existing
+databases need a one-file migration. The PostgresStore's `appendErrorLog`
+degrades silently when the table is absent (inner try/catch).
+
+## `error_log` table (4 December 2026, migration 38)
+
+Added to `scripts/init-postgres.sql`. Records every failed server action with
+timestamp, user_id (FK to profiles, on delete set null), user_email, action
+name, error_message and error_stack. RLS enabled, no `authenticated` policy
+(like `app_settings` and `security_audit`). Index on `timestamp desc`.
+
+`PostgresStore.appendErrorLog` has an inner try/catch so it degrades silently
+when the table does not exist. **Migration 38 is not yet a separate file** -
+existing databases need a `CREATE TABLE` before the Error Log console shows
+anything. The store works without it.
+
 ## `on_behalf_config` table (23 November 2026, no migration yet)
 
 Added to `scripts/init-postgres.sql` for fresh installs. Each row is a

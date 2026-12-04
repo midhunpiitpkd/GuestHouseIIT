@@ -45,6 +45,7 @@ import {
   userEditError,
   type ConsoleSection,
 } from "@/lib/access";
+import { logActionError } from "@/lib/error-log-server";
 import type { ActionResult } from "./bookings";
 
 /**
@@ -80,7 +81,8 @@ async function requireConsole(
   return user;
 }
 
-function fail(e: unknown): ActionResult {
+function fail(e: unknown, action?: string): ActionResult {
+  logActionError(null, action ?? "admin", e).catch(() => {});
   return { ok: false, error: e instanceof Error ? e.message : "Something went wrong" };
 }
 

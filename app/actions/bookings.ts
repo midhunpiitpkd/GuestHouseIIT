@@ -89,6 +89,7 @@ import {
   nextStatusAfter,
   occupancyNotStartedError,
 } from "@/lib/workflow";
+import { logActionError } from "@/lib/error-log-server";
 
 export type ActionResult =
   | { ok: true; reference?: string }
@@ -621,6 +622,7 @@ export async function createBooking(formData: FormData): Promise<ActionResult> {
     return { ok: true, reference: booking.booking_reference_id };
   } catch (e) {
     console.error("createBooking failed", e);
+    await logActionError(null, "createBooking", e);
     return { ok: false, error: "Something went wrong while submitting the booking. Please contact the portal administrator." };
   }
 }
@@ -710,6 +712,7 @@ export async function reviewBooking(
     return { ok: true };
   } catch (e) {
     console.error("reviewBooking failed", e);
+    await logActionError(null, "reviewBooking", e);
     return { ok: false, error: "Something went wrong while reviewing the booking" };
   }
 }
@@ -924,8 +927,7 @@ export async function allocateRooms(
   } catch (e) {
     if (e instanceof RoomClashError) return { ok: false, error: e.message };
     console.error("allocateRooms failed", e);
-    // A database behind the code is named, not hidden (11 Nov 2026: an
-    // unapplied migration 36 read as "Something went wrong" to the desk).
+    await logActionError(null, "allocateRooms", e);
     return { ok: false, error: schemaGapMessage(e) ?? "Something went wrong while allocating rooms" };
   }
 }
@@ -1008,6 +1010,7 @@ export async function cancelBooking(bookingId: string, reason: string): Promise<
     return { ok: true };
   } catch (e) {
     console.error("cancelBooking failed", e);
+    await logActionError(null, "cancelBooking", e);
     return { ok: false, error: "Something went wrong while cancelling" };
   }
 }
@@ -1135,6 +1138,7 @@ export async function updateBookingLifecycle(
     return { ok: true };
   } catch (e) {
     console.error("updateBookingLifecycle failed", e);
+    await logActionError(null, "updateBookingLifecycle", e);
     return { ok: false, error: "Something went wrong while updating the booking" };
   }
 }
@@ -1167,6 +1171,7 @@ export async function approveCancellation(bookingId: string): Promise<ActionResu
     return { ok: true };
   } catch (e) {
     console.error("approveCancellation failed", e);
+    await logActionError(null, "approveCancellation", e);
     return { ok: false, error: "Something went wrong while approving cancellation" };
   }
 }
@@ -1208,6 +1213,7 @@ export async function rejectCancellation(bookingId: string, reason: string): Pro
     return { ok: true };
   } catch (e) {
     console.error("rejectCancellation failed", e);
+    await logActionError(null, "rejectCancellation", e);
     return { ok: false, error: "Something went wrong while rejecting cancellation" };
   }
 }

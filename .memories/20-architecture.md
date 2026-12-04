@@ -1,5 +1,23 @@
 # Architecture and code map
 
+## Update, 4 December 2026
+
+New modules for the developer error log:
+
+- **`lib/error-log.ts`** — pure types (`ErrorLogEntry`, `NewErrorLogEntry`,
+  `ErrorLogFilter`) and `errorLogMatches()` for the mock store's filtering.
+- **`lib/error-log-server.ts`** — `logActionError(user, action, error)`: writes
+  to the store and never throws. Called from every action file's catch block.
+- **`app/actions/error-log.ts`** — `listErrorLogAction`, `clearErrorLogAction`,
+  gated by `requireConsole("error_log")`.
+- **`components/admin/error-log.tsx`** — client component: search, action
+  filter, expandable stack traces, confirmed Clear all.
+- **`app/(portal)/admin/errors/page.tsx`** — console page.
+
+`DataStore` gained `appendErrorLog`, `listErrorLog`, `clearErrorLog`. Both
+stores implement them. The PostgresStore degrades when migration 38 is not
+applied.
+
 ## Update, 23 November 2026
 
 New modules for the on-behalf config system:
@@ -1125,7 +1143,7 @@ would only re-run a full scan and churn the table under the reader.
 
 Layout and tabs in `app/(portal)/admin/layout.tsx`, sections and who may open
 each in `CONSOLE_SECTIONS` (`lib/access.ts`) — **the manager eleven, the
-developer all fifteen** (table in [10-roles-and-workflows.md](10-roles-and-workflows.md#who-can-open-which-console-section)).
+developer all sixteen** (table in [10-roles-and-workflows.md](10-roles-and-workflows.md#who-can-open-which-console-section)).
 Every action re-checks with `requireConsole(section)` (or its sibling in
 `app/actions/{units,settings,workflow,invoices,projects,operations,mail-templates}.ts`):
 the role, the console unlock, and for a developer's dangerous actions the
@@ -1161,9 +1179,10 @@ with each council's advisor and secretary's mailbox), **Approval Workflow**
 (`billing-manager.tsx`), **Email Templates** (`mail-template-editor.tsx`),
 **Mail Outbox** (`mail-outbox.tsx`), **Settings** (`settings-manager.tsx`,
 developer), **Security** (`security-manager.tsx` — second factor, sessions,
-data requests), **Audit Log** (`audit-log.tsx`, developer), **Console Access**
-(`console-access.tsx`, developer). Maintenance blocks and bulk rooms live in
-Guest Houses & Rooms.
+data requests), **Audit Log** (`audit-log.tsx`, developer), **Error Log**
+(`error-log.tsx`, developer — failed server actions with stack traces),
+**Console Access** (`console-access.tsx`, developer). Maintenance blocks and
+bulk rooms live in Guest Houses & Rooms.
 
 ### Shared domain modules
 

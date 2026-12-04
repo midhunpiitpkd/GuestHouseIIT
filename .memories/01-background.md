@@ -21,7 +21,9 @@ All dates are 2026. The detail is in the dated sections of this file and in
 
 | Date | What happened |
 | --- | --- |
-| **4 Dec** | **QR code fix** (3 bugs in `lib/qr.ts`), **self-cancellation mail** (`booking.cancellation_requested.requester`), **sanction document attached** to reviewer and desk notification mails (`MailAttachmentRef` document kind). |
+| **4 Dec** (second) | **Error Log console section** (developer only). New `error_log` table (migration 38), `logActionError` helper wired into every action file's catch block (14 files), Console -> Error Log page with search, action filter, expandable stack traces, and confirmed clear. Users still see "Something went wrong"; the developer sees everything. |
+| **4 Dec** | **Developer error log** — new console section (developer only, `/admin/errors`) recording every failed server action with user, action name and full stack trace. `error_log` table (migration 38), `logActionError` helper wired into ~20 catch blocks across 14 action files. |
+| **4 Dec (earlier)** | **QR code fix** (3 bugs in `lib/qr.ts`), **self-cancellation mail** (`booking.cancellation_requested.requester`), **sanction document attached** to reviewer and desk notification mails (`MailAttachmentRef` document kind). |
 | **25 Nov** | **Non-teaching staff self-booking type restriction aligned end to end:** the form and client/server schema use the profile-aware allowed types; all on-behalf booking types remain unchanged. |
 | **25 Nov, later** | **Non-teaching staff on-behalf targets made Personal-only too:** the target-based rule reaches the search label, debit-head context, form and server validation; faculty targets remain Official-only. |
 | **23 Nov** | **Chain meal booking** (date ranges with weekend opt-in), **staff-for-faculty booking** (any non-teaching staff for any faculty), **non-teaching staff restricted to personal-only** for self-booking, **configurable on-behalf booking** (console section, `on_behalf_config` table, `for_staff` param), **invoice PDF layout** branches on `booking_type`. |

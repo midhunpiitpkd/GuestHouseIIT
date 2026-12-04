@@ -93,6 +93,8 @@ import type {
 } from "@/lib/users-import-undo";
 import type { Pool, PoolClient } from "pg";
 import { BOOKING_JSONB_COLUMNS, serializeJsonbColumns } from "./jsonb";
+import type { ErrorLogEntry, ErrorLogFilter, NewErrorLogEntry } from "@/lib/error-log";
+import { errorLogMatches } from "@/lib/error-log";
 import * as fs from "fs";
 import * as path from "path";
 
@@ -2353,5 +2355,50 @@ export class PostgresStore implements DataStore {
 
   async removeOnBehalfEntry(id: string): Promise<void> {
     await this.pool.query("DELETE FROM on_behalf_config WHERE id = $1", [id]);
+  }
+
+  // ---- error log --------------------------------------------------------
+
+  async appendErrorLog(entry: NewErrorLogEntry): Promise<void> {
+    try {
+      await this.pool.query(
+        `INSERT INTO error_log (user_id, user_email, action, error_message, error_stack)
+         VALUES ($1, $2, $3, $4, $5)`,
+        [entry.user_id, entry.user_email, entry.action, entry.error_message, entry.error_stack]
+      );
+    } catch {
+      // The table may not exist yet (migration 38 not applied). Swallow.
+    }
+  }
+
+  async listErrorLog(filter: ErrorLogFilter): Promise<ErrorLogEntry[]> {
+    const limit = filter.limit ?? 200;
+    const fetchLimit = filter.q ? Math.max(limit * 5, 1000) : limit;
+    const conditions: string[] = [];
+    const params: unknown[] = [];
+    let i = 1;
+    if (filter.action) { conditions.push(`action = $${i}`); params.push(filter.action); i++; }
+    const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+    const { rows } = await this.pool.query(
+      `SELECT * FROM error_log ${where} ORDER BY timestamp DESC LIMIT ${fetchLimit}`,
+      params
+    );
+    return rows
+      .map((row: Record<string, unknown>): ErrorLogEntry => ({
+        id: String(row.id),
+        timestamp: String(row.timestamp),
+        user_id: row.user_id ? String(row.user_id) : null,
+        user_email: row.user_email ? String(row.user_email) : null,
+        action: String(row.action),
+        error_message: String(row.error_message),
+        error_stack: row.error_stack ? String(row.error_stack) : null,
+      }))
+      .filter((e: ErrorLogEntry) => errorLogMatches(e, filter))
+      .slice(0, limit);
+  }
+
+  async clearErrorLog(): Promise<number> {
+    const { rowCount } = await this.pool.query("DELETE FROM error_log");
+    return rowCount ?? 0;
   }
 }

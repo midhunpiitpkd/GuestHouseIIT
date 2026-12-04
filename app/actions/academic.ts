@@ -8,6 +8,7 @@ import { isAdminUnlocked } from "@/lib/admin-lock";
 import { recordAudit } from "@/lib/audit-server";
 import { requireUser } from "@/lib/auth";
 import { getStore } from "@/lib/store";
+import { logActionError } from "@/lib/error-log-server";
 import type { Profile } from "@/lib/types";
 import type { ActionResult } from "./bookings";
 import type { InstituteTableKind } from "@/lib/institute/types";
@@ -40,6 +41,7 @@ const MIGRATION_HINT =
 function fail(e: unknown): ActionResult {
   const code = (e as { code?: string } | null)?.code;
   if (code === "42P01" || code === "PGRST205") return { ok: false, error: MIGRATION_HINT };
+  logActionError(null, "academic", e).catch(() => {});
   return { ok: false, error: e instanceof Error ? e.message : "Something went wrong" };
 }
 

@@ -64,6 +64,8 @@ import type {
   UserImportBatch,
   UserImportSettlement,
 } from "@/lib/users-import-undo";
+import type { ErrorLogEntry, ErrorLogFilter, NewErrorLogEntry } from "@/lib/error-log";
+import { errorLogMatches } from "@/lib/error-log";
 import {
   seedBookingRooms,
   seedBookings,
@@ -161,6 +163,8 @@ interface Db {
   password_hashes?: Record<string, string>;
   /** Migration 37: on-behalf booking config (target, booker) pairs. */
   on_behalf_config?: OnBehalfEntry[];
+  /** Migration 38: developer error log. */
+  error_log?: ErrorLogEntry[];
 }
 
 // `MOCK_DB_PATH` lets the test suite run against a throwaway file instead of
@@ -2414,6 +2418,33 @@ export class MockStore implements DataStore {
     const rows = db.on_behalf_config ?? [];
     db.on_behalf_config = rows.filter((e) => e.id !== id);
     saveDb(db);
+  }
+
+  // ---- error log --------------------------------------------------------
+
+  async appendErrorLog(entry: NewErrorLogEntry): Promise<void> {
+    const db = loadDb();
+    (db.error_log ??= []).push({
+      ...entry,
+      id: randomUUID(),
+      timestamp: new Date().toISOString(),
+    });
+    saveDb(db);
+  }
+
+  async listErrorLog(filter: ErrorLogFilter): Promise<ErrorLogEntry[]> {
+    return (loadDb().error_log ?? [])
+      .filter((e) => errorLogMatches(e, filter))
+      .sort((a, b) => b.timestamp.localeCompare(a.timestamp))
+      .slice(0, filter.limit ?? 200);
+  }
+
+  async clearErrorLog(): Promise<number> {
+    const db = loadDb();
+    const count = (db.error_log ?? []).length;
+    db.error_log = [];
+    saveDb(db);
+    return count;
   }
 }
 

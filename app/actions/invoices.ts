@@ -36,6 +36,7 @@ import { getStore } from "@/lib/store";
 import { tariffInputSchema, tariffLockedError, tariffStartError, type Tariff } from "@/lib/tariffs";
 import { toInstituteDateValue } from "@/lib/tz";
 import type { BookingWithDetails, Profile } from "@/lib/types";
+import { logActionError } from "@/lib/error-log-server";
 import type { ActionResult } from "./bookings";
 
 /**
@@ -65,6 +66,7 @@ function fail(e: unknown): { ok: false; error: string } {
   }
   if (code === "42P01" || code === "PGRST205" || code === "PGRST202") return { ok: false, error: MIGRATION_HINT };
   console.error("[invoices]", e);
+  logActionError(null, "invoices", e).catch(() => {});
   return { ok: false, error: e instanceof Error ? e.message : "Something went wrong" };
 }
 

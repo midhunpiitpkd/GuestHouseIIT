@@ -126,6 +126,7 @@ export type ConsoleSection =
   | "settings"
   | "security"
   | "audit"
+  | "error_log"
   | "console_access";
 
 export const CONSOLE_SECTIONS: Record<
@@ -244,6 +245,12 @@ export const CONSOLE_SECTIONS: Record<
     href: "/admin/audit",
     roles: ["developer"],
     blurb: "Every sign-in, role change, settings change, document view and export. Developer only.",
+  },
+  error_log: {
+    label: "Error Log",
+    href: "/admin/errors",
+    roles: ["developer"],
+    blurb: "Failed server actions: who hit the error, when, and the full stack trace. Developer only.",
   },
   console_access: {
     label: "Console Access",
